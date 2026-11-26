@@ -57,10 +57,6 @@ export default function MetricsPage() {
               <div className="metric-label">Active Users</div>
               <div className="metric-value">{metrics.active_users}</div>
             </div>
-            <div className="metric-card">
-              <div className="metric-label">Total Items</div>
-              <div className="metric-value">{metrics.total_items}</div>
-            </div>
           </div>
 
           <div className="card">

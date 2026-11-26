@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
 from app.core.config import settings
-from app.models import Item, User  # noqa: F401
+from app.models import User  # noqa: F401
 
 config = context.config
 

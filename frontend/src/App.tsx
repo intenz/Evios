@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import RoleGuard from "./components/RoleGuard";
-import ItemsPage from "./pages/ItemsPage";
 import LoginPage from "./pages/LoginPage";
 import MetricsPage from "./pages/MetricsPage";
 import ProfilePage from "./pages/ProfilePage";
@@ -20,7 +19,6 @@ export default function App() {
       >
         <Route index element={<Navigate to="/profile" replace />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/items" element={<ItemsPage />} />
         <Route
           path="/users"
           element={

@@ -40,30 +40,10 @@ export interface UpdatePasswordPayload {
   new_password: string;
 }
 
-export interface ItemPublic {
-  id: string;
-  title: string;
-  description: string | null;
-  owner_id: string;
-  owner_email?: string | null;
-  owner_full_name?: string | null;
-}
-
-export interface ItemsPublic {
-  data: ItemPublic[];
-  count: number;
-}
-
-export interface ItemCreatePayload {
-  title: string;
-  description?: string;
-}
-
 export interface MetricsPublic {
   total_users: number;
   active_users: number;
   users_by_role: Record<string, number>;
-  total_items: number;
 }
 
 export interface TokenResponse {

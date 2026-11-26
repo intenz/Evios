@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlmodel import func, select
 
 from app.api.deps import SessionDep, require_manager_or_admin
-from app.models import Item, MetricsPublic, User, UserRole
+from app.models import MetricsPublic, User, UserRole
 
 router = APIRouter(prefix="/metrics", tags=["metrics"])
 
@@ -17,7 +17,6 @@ def read_metrics(session: SessionDep) -> MetricsPublic:
     active_users = session.exec(
         select(func.count()).select_from(User).where(User.is_active == True)  # noqa: E712
     ).one()
-    total_items = session.exec(select(func.count()).select_from(Item)).one()
 
     users_by_role = {}
     for role in UserRole:
@@ -30,5 +29,4 @@ def read_metrics(session: SessionDep) -> MetricsPublic:
         total_users=total_users,
         active_users=active_users,
         users_by_role=users_by_role,
-        total_items=total_items,
     )

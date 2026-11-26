@@ -1,7 +1,4 @@
 import {
-  ItemCreatePayload,
-  ItemPublic,
-  ItemsPublic,
   MetricsPublic,
   TokenResponse,
   UpdatePasswordPayload,
@@ -180,22 +177,5 @@ export const api = {
 
   getMetrics(): Promise<MetricsPublic> {
     return request<MetricsPublic>("/metrics/");
-  },
-
-  getItems(): Promise<ItemsPublic> {
-    return request<ItemsPublic>("/items/");
-  },
-
-  createItem(payload: ItemCreatePayload): Promise<ItemPublic> {
-    return request<ItemPublic>("/items/", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-  },
-
-  deleteItem(id: string): Promise<{ message: string }> {
-    return request<{ message: string }>(`/items/${id}`, {
-      method: "DELETE",
-    });
   },
 };

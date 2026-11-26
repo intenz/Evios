@@ -10,7 +10,6 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { to: "/profile", label: "Profile", roles: ["admin", "manager", "member"] },
-  { to: "/items", label: "Items", roles: ["admin", "manager", "member"] },
   { to: "/users", label: "Users", roles: ["admin", "manager"] },
   { to: "/metrics", label: "Metrics", roles: ["admin", "manager"] },
 ];
