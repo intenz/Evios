@@ -25,15 +25,15 @@ Build the FastAPI + SQLModel + PostgreSQL + React + TypeScript application from 
 
 ## Steps
 
-| Step | Title | Spec File |
-| --- | --- | --- |
-| 0 | Git Setup & AI Conversation Tracking | [specs/00-git-and-ai-tracking.md](specs/00-git-and-ai-tracking.md) |
-| 1 | Project Scaffolding | [specs/01-scaffolding.md](specs/01-scaffolding.md) |
-| 2 | Database Models & Safe Production Migration | [specs/02-database-migration.md](specs/02-database-migration.md) |
-| 3 | Backend Auth, Session Invalidation & Role Authorization | [specs/03-backend-rbac.md](specs/03-backend-rbac.md) |
-| 4 | Frontend Role-Aware UI & Route Guards | [specs/04-frontend-rbac.md](specs/04-frontend-rbac.md) |
-| 5 | Security Tests, Local Verification & AI Conversation Export | [specs/05-tests-and-export.md](specs/05-tests-and-export.md) |
-| 6 | Remove Demo Credentials from Login UI | [specs/06-remove-demo-credentials.md](specs/06-remove-demo-credentials.md) |
-| 7 | Dark Theme & Custom Dropdown Styling | [specs/07-dark-theme-and-dropdowns.md](specs/07-dark-theme-and-dropdowns.md) |
-| 8 | Code Review & Deduplication Refactor | [specs/08-refactor-deduplication.md](specs/08-refactor-deduplication.md) |
-| 9 | Remove Out-of-Scope Items Feature & Verify Access | [specs/09-remove-items-and-verify-access.md](specs/09-remove-items-and-verify-access.md) |
+| Step | Title | Status | Spec File |
+| --- | --- | --- | --- |
+| 0 | Git Setup & AI Conversation Tracking | Done | [specs/00-git-and-ai-tracking.md](specs/00-git-and-ai-tracking.md) |
+| 1 | Project Scaffolding | Done | [specs/01-scaffolding.md](specs/01-scaffolding.md) |
+| 2 | Database Models & Safe Production Migration | Done (Items model removed in Step 9) | [specs/02-database-migration.md](specs/02-database-migration.md) |
+| 3 | Backend Auth, Session Invalidation & Role Authorization | Done (Items routes removed in Step 9) | [specs/03-backend-rbac.md](specs/03-backend-rbac.md) |
+| 4 | Frontend Role-Aware UI & Route Guards | Done (Updated in Steps 6, 7, 9) | [specs/04-frontend-rbac.md](specs/04-frontend-rbac.md) |
+| 5 | Security Tests, Local Verification & AI Conversation Export | Done | [specs/05-tests-and-export.md](specs/05-tests-and-export.md) |
+| 6 | Remove Demo Credentials from Login UI | Done | [specs/06-remove-demo-credentials.md](specs/06-remove-demo-credentials.md) |
+| 7 | Dark Theme & Custom Dropdown Styling | Done | [specs/07-dark-theme-and-dropdowns.md](specs/07-dark-theme-and-dropdowns.md) |
+| 8 | Code Review & Deduplication Refactor | Done | [specs/08-refactor-deduplication.md](specs/08-refactor-deduplication.md) |
+| 9 | Remove Out-of-Scope Items Feature & Verify Access | Done | [specs/09-remove-items-and-verify-access.md](specs/09-remove-items-and-verify-access.md) |
