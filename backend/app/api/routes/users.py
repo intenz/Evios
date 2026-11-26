@@ -27,6 +27,16 @@ from app.models import (
 router = APIRouter(prefix="/users", tags=["users"])
 
 
+def _get_user_or_404(session: SessionDep, user_id: uuid.UUID) -> User:
+    user = session.get(User, user_id)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found",
+        )
+    return user
+
+
 @router.get(
     "/",
     dependencies=[Depends(require_manager_or_admin)],
@@ -105,13 +115,7 @@ def update_password_me(
     response_model=UserPublic,
 )
 def read_user_by_id(user_id: uuid.UUID, session: SessionDep) -> Any:
-    user = session.get(User, user_id)
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found",
-        )
-    return user
+    return _get_user_or_404(session, user_id)
 
 
 @router.patch(
@@ -125,19 +129,12 @@ def update_user(
     user_in: UserUpdate,
     current_user: User = Depends(require_admin),
 ) -> Any:
-    db_user = session.get(User, user_id)
-    if not db_user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found",
-        )
+    db_user = _get_user_or_404(session, user_id)
     if db_user.id == current_user.id:
-        if user_in.role is not None and user_in.role != UserRole.ADMIN:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Admins cannot demote themselves",
-            )
-        if user_in.is_superuser is False:
+        demoting_self = (
+            user_in.role is not None and user_in.role != UserRole.ADMIN
+        ) or user_in.is_superuser is False
+        if demoting_self:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Admins cannot demote themselves",
@@ -163,12 +160,7 @@ def delete_user(
     user_id: uuid.UUID,
     current_user: User = Depends(require_admin),
 ) -> Any:
-    user = session.get(User, user_id)
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found",
-        )
+    user = _get_user_or_404(session, user_id)
     if user.id == current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

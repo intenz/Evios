@@ -1,7 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { api, ApiError } from "../api/client";
+import { api, getErrorMessage } from "../api/client";
 import { useAuth } from "../context/AuthContext";
-import { UserPublic, UserRole } from "../types";
+import { UserPublic, UserRole, UserUpdatePayload } from "../types";
 
 export default function UsersPage() {
   const { user: currentUser } = useAuth();
@@ -31,9 +31,7 @@ export default function UsersPage() {
       setUsers(res.data);
       setCount(res.count);
     } catch (err) {
-      setError(
-        err instanceof ApiError ? err.message : "Failed to load users."
-      );
+      setError(getErrorMessage(err, "Failed to load users."));
     } finally {
       setLoading(false);
     }
@@ -64,55 +62,50 @@ export default function UsersPage() {
       setActionMessage("User created successfully.");
       await loadUsers();
     } catch (err) {
-      setError(
-        err instanceof ApiError ? err.message : "Failed to create user."
-      );
+      setError(getErrorMessage(err, "Failed to create user."));
     } finally {
       setCreating(false);
     }
   };
 
-  const handleRoleChange = async (target: UserPublic, newRole: UserRole) => {
+  const mutateUser = async (
+    target: UserPublic,
+    payload: UserUpdatePayload,
+    getSuccessMsg: (updated: UserPublic) => string,
+    fallbackError: string
+  ) => {
     setError(null);
     setActionMessage(null);
     setBusyId(target.id);
     try {
-      const updated = await api.updateUser(target.id, { role: newRole });
+      const updated = await api.updateUser(target.id, payload);
       setUsers((prev) =>
         prev.map((u) => (u.id === target.id ? updated : u))
       );
-      setActionMessage(`Updated role for ${target.email} to ${newRole}.`);
+      setActionMessage(getSuccessMsg(updated));
     } catch (err) {
-      setError(
-        err instanceof ApiError ? err.message : "Failed to update user role."
-      );
+      setError(getErrorMessage(err, fallbackError));
     } finally {
       setBusyId(null);
     }
   };
 
-  const handleToggleActive = async (target: UserPublic) => {
-    setError(null);
-    setActionMessage(null);
-    setBusyId(target.id);
-    try {
-      const updated = await api.updateUser(target.id, {
-        is_active: !target.is_active,
-      });
-      setUsers((prev) =>
-        prev.map((u) => (u.id === target.id ? updated : u))
-      );
-      setActionMessage(
-        `${target.email} is now ${updated.is_active ? "active" : "inactive"}.`
-      );
-    } catch (err) {
-      setError(
-        err instanceof ApiError ? err.message : "Failed to update user status."
-      );
-    } finally {
-      setBusyId(null);
-    }
-  };
+  const handleRoleChange = (target: UserPublic, newRole: UserRole) =>
+    mutateUser(
+      target,
+      { role: newRole },
+      () => `Updated role for ${target.email} to ${newRole}.`,
+      "Failed to update user role."
+    );
+
+  const handleToggleActive = (target: UserPublic) =>
+    mutateUser(
+      target,
+      { is_active: !target.is_active },
+      (updated) =>
+        `${target.email} is now ${updated.is_active ? "active" : "inactive"}.`,
+      "Failed to update user status."
+    );
 
   const handleDelete = async (target: UserPublic) => {
     setError(null);
@@ -124,9 +117,7 @@ export default function UsersPage() {
       setCount((prev) => Math.max(0, prev - 1));
       setActionMessage(`Deleted ${target.email}.`);
     } catch (err) {
-      setError(
-        err instanceof ApiError ? err.message : "Failed to delete user."
-      );
+      setError(getErrorMessage(err, "Failed to delete user."));
     } finally {
       setBusyId(null);
     }

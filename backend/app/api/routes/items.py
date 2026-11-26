@@ -6,7 +6,16 @@ from sqlalchemy.orm import selectinload
 from sqlmodel import func, select
 
 from app.api.deps import CurrentUser, SessionDep
-from app.models import Item, ItemCreate, ItemPublic, ItemsPublic, ItemUpdate, Message, UserRole
+from app.models import (
+    Item,
+    ItemCreate,
+    ItemPublic,
+    ItemsPublic,
+    ItemUpdate,
+    Message,
+    User,
+    UserRole,
+)
 
 router = APIRouter(prefix="/items", tags=["items"])
 
@@ -20,6 +29,21 @@ def _to_item_public(item: Item) -> ItemPublic:
         owner_email=item.owner.email if item.owner else None,
         owner_full_name=item.owner.full_name if item.owner else None,
     )
+
+
+def _get_item_with_access(
+    session: SessionDep, current_user: User, item_id: uuid.UUID
+) -> Item:
+    item = session.get(Item, item_id)
+    if not item:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
+        )
+    if current_user.role != UserRole.ADMIN and item.owner_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions"
+        )
+    return item
 
 
 @router.get("/", response_model=ItemsPublic)
@@ -49,15 +73,7 @@ def read_items(
 
 @router.get("/{id}", response_model=ItemPublic)
 def read_item(session: SessionDep, current_user: CurrentUser, id: uuid.UUID) -> Any:
-    item = session.get(Item, id)
-    if not item:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
-        )
-    if current_user.role != UserRole.ADMIN and item.owner_id != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions"
-        )
+    item = _get_item_with_access(session, current_user, id)
     return _to_item_public(item)
 
 
@@ -80,15 +96,7 @@ def update_item(
     id: uuid.UUID,
     item_in: ItemUpdate,
 ) -> Any:
-    item = session.get(Item, id)
-    if not item:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
-        )
-    if current_user.role != UserRole.ADMIN and item.owner_id != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions"
-        )
+    item = _get_item_with_access(session, current_user, id)
     update_data = item_in.model_dump(exclude_unset=True)
     for key, value in update_data.items():
         setattr(item, key, value)
@@ -102,15 +110,7 @@ def update_item(
 def delete_item(
     session: SessionDep, current_user: CurrentUser, id: uuid.UUID
 ) -> Any:
-    item = session.get(Item, id)
-    if not item:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
-        )
-    if current_user.role != UserRole.ADMIN and item.owner_id != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions"
-        )
+    item = _get_item_with_access(session, current_user, id)
     session.delete(item)
     session.commit()
     return Message(message="Item deleted successfully")
