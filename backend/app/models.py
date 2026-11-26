@@ -87,6 +87,8 @@ class Item(ItemBase, table=True):
 class ItemPublic(ItemBase):
     id: uuid.UUID
     owner_id: uuid.UUID
+    owner_email: Optional[str] = None
+    owner_full_name: Optional[str] = None
 
 
 class ItemsPublic(SQLModel):

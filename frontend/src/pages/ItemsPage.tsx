@@ -133,6 +133,7 @@ export default function ItemsPage() {
                 <tr>
                   <th>Title</th>
                   <th>Description</th>
+                  <th>User</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -141,6 +142,11 @@ export default function ItemsPage() {
                   <tr key={item.id}>
                     <td>{item.title}</td>
                     <td>{item.description || "—"}</td>
+                    <td>
+                      {item.owner_full_name
+                        ? `${item.owner_full_name} (${item.owner_email})`
+                        : item.owner_email || item.owner_id}
+                    </td>
                     <td>
                       <button
                         type="button"

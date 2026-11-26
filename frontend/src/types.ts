@@ -45,6 +45,8 @@ export interface ItemPublic {
   title: string;
   description: string | null;
   owner_id: string;
+  owner_email?: string | null;
+  owner_full_name?: string | null;
 }
 
 export interface ItemsPublic {
