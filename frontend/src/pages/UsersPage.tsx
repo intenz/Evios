@@ -264,6 +264,7 @@ export default function UsersPage() {
                       <td>
                         {isAdmin ? (
                           <select
+                            className="select-inline"
                             aria-label={`Role for ${u.email}`}
                             value={u.role}
                             disabled={isBusy}
@@ -273,11 +274,10 @@ export default function UsersPage() {
                                 e.target.value as UserRole
                               )
                             }
-                            style={{ width: "auto", minWidth: 110 }}
                           >
-                            <option value="member">member</option>
-                            <option value="manager">manager</option>
-                            <option value="admin">admin</option>
+                            <option value="member">Member</option>
+                            <option value="manager">Manager</option>
+                            <option value="admin">Admin</option>
                           </select>
                         ) : (
                           <span className={`badge badge-${u.role}`}>
