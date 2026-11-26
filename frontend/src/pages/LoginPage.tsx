@@ -2,35 +2,6 @@ import { FormEvent, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { useAuth } from "../context/AuthContext";
-import { UserRole } from "../types";
-
-interface DemoAccount {
-  role: UserRole;
-  label: string;
-  email: string;
-  password: string;
-}
-
-const DEMO_ACCOUNTS: DemoAccount[] = [
-  {
-    role: "admin",
-    label: "Admin",
-    email: "admin@example.com",
-    password: "changethis123",
-  },
-  {
-    role: "manager",
-    label: "Manager",
-    email: "manager@example.com",
-    password: "changethis123",
-  },
-  {
-    role: "member",
-    label: "Member",
-    email: "member@example.com",
-    password: "changethis123",
-  },
-];
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
@@ -61,12 +32,6 @@ export default function LoginPage() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleQuickFill = (account: DemoAccount) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    setError(null);
   };
 
   return (
@@ -113,34 +78,6 @@ export default function LoginPage() {
             {submitting ? "Signing in..." : "Sign In"}
           </button>
         </form>
-
-        <div className="demo-box">
-          <p className="demo-title">Demo Credentials</p>
-          <div className="demo-list">
-            {DEMO_ACCOUNTS.map((account) => (
-              <div key={account.role} className="demo-item">
-                <div>
-                  <span
-                    className={`badge badge-${account.role}`}
-                    style={{ marginRight: 8 }}
-                  >
-                    {account.label}
-                  </span>
-                  <span>
-                    {account.email} / <code>{account.password}</code>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => handleQuickFill(account)}
-                >
-                  Fill
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );
